@@ -1,0 +1,166 @@
+/* 1. GLOBAL SETTINGS */
+:root {
+    --cream-bg: #F0E7D5;
+    --dark-nav: #373738;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cream-bg);
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+}
+
+.page-wrapper {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* 2. HERO AREA */
+.hero-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+}
+
+.pill-nav {
+    background-color: var(--dark-nav);
+    padding: 18px 50px;
+    border-radius: 100px;
+    width: 100%;
+}
+
+.pill-nav ul {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    align-items: center;
+}
+
+.pill-nav a {
+    color: var(--cream-bg);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    font-family: 'Playfair Display', serif;
+}
+
+.hero-svg {
+    width: 100%;
+    max-width: 1050px;
+    height: auto;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.08)); 
+}
+
+/* 3. DESKTOP WINDOWS (ABOUT & EDUCATION) */
+.desktop-wrapper {
+    position: relative;
+    width: 100%;
+    height: 800px; 
+}
+
+/* GAP FIX: Target the correct HTML class */
+.edu-section .desktop-wrapper {
+    height: 700px; 
+}
+
+.desktop-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.folder img { width: 150px; }
+.folder p { font-family: 'Playfair Display', serif; font-weight: bold; margin-top: 10px; }
+.window-sm { width: 375px; }
+.window-lg { width: 590px; }
+.frame { width: 100%; height: auto; display: block; }
+
+.window-content {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    padding: 50px 30px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 4. FULL WIDTH EXPERIENCE */
+.experience-section-full {
+    width: 100%;
+    background-color: var(--cream-bg);
+    margin-top: 50px;
+}
+
+.tab-aligner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    display: block; /* Ensures it takes up the full row */
+}
+
+.folder-tab {
+    background-color: var(--dark-nav);
+    width: fit-content;
+    padding: 15px 80px 15px 0px; /* Removed left padding here */
+    border-radius: 0 500px 0 0;
+    clip-path: polygon(0 0, 89% 0, 100% 100%, 0% 100%); 
+}
+
+
+.folder-tab h2 {    
+    color: var(--cream-bg);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-left: 100px; 
+}
+
+.folder-body-full {
+    background-color: var(--dark-nav);
+    width: 100%;
+    padding: 80px 0 80px 100px; /* left + right padding */
+}
+
+.scroll-wrapper {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    padding: 0 60px 40px 0; 
+}
+
+.scroll-wrapper::-webkit-scrollbar { display: none; }
+
+.exp-card {
+    min-width: 400px; 
+    height: 500px;
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    padding: 40px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 5. RESPONSIVENESS */
+@media (max-width: 900px) {
+    .desktop-wrapper { height: auto !important; display: flex; flex-direction: column; gap: 40px; }
+    .desktop-item { position: relative !important; top: 0 !important; left: 0 !important; }
+    .pill-nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .exp-card { min-width: 300px; height: 400px; }
+}
